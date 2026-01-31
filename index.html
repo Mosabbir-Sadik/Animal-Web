@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta Tags -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="description" content="Wildlife Conservation Slider - An immersive 3D experience showcasing endangered species with stunning displacement effects. Developed by Mosabbir Sadik." />
+    <meta name="keywords" content="wildlife, conservation, endangered species, 3D slider, WebGL, GSAP animation, Mosabbir Sadik" />
+    <meta name="author" content="Mosabbir Sadik" />
+    <meta name="theme-color" content="#23272A" />
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Wildlife Conservation Slider" />
+    <meta property="og:description" content="An immersive 3D experience showcasing endangered species" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://s3-us-west-2.amazonaws.com/s.cdpn.io/123024/leopard2.jpg" />
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Wildlife Conservation Slider" />
+    <meta name="twitter:description" content="An immersive 3D experience showcasing endangered species" />
+    <meta name="twitter:image" content="https://s3-us-west-2.amazonaws.com/s.cdpn.io/123024/leopard2.jpg" />
+    
+    <!-- Title -->
+    <title>Wildlife Conservation Slider | Endangered Species | Mosabbir Sadik</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://s3-us-west-2.amazonaws.com/s.cdpn.io/123024/wwf-logo.png" />
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/styles.css" />
+    
+    <!-- Preconnect for Performance -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- External Scripts - Load in order -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.5.1/gsap.min.js"></script>
+    <script src="https://unpkg.com/imagesloaded@4/imagesloaded.pkgd.min.js"></script>
+    
+    <!-- Main Script - loads after libraries -->
+    <script src="js/script.js" defer></script>
+</head>
+
+<body class="loading">
+    <!-- Header Navigation -->
+    <header role="banner">
+        <div class="inner">
+            <!-- Logo -->
+            <div class="logo" aria-label="Wildlife Conservation Logo">
+                <img src="assets/images/wwf-logo.png" alt="MSP Logo" />
+            </div>
+            
+            <!-- Mobile Menu Toggle -->
+            <div class="burger" role="button" aria-label="Toggle navigation menu" tabindex="0"></div>
+            
+            <!-- Navigation Menu -->
+            <nav role="navigation" aria-label="Main navigation">
+                <a class="active" href="#species" aria-current="page">Species</a>
+                <a href="#about">About Us</a>
+                <a href="#work">Our Work</a>
+                <a href="#involved">Get Involved</a>
+            </nav>
+            
+            <!-- Donate Button -->
+            <a href="#donate" class="donate-link" aria-label="Make a donation">Donate</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main role="main">
+        <div id="slider" aria-label="Wildlife species carousel">
+            <!-- Slider Content -->
+            <div class="slider-inner">
+                <article id="slider-content">
+                    <div class="meta" aria-label="Category">Species</div>
+                    <h2 id="slide-title" aria-live="polite">Amur <br>Leopard</h2>
+                    
+                    <!-- Hidden slide titles for transitions -->
+                    <span data-slide-title="0" aria-hidden="true">Amur <br>Leopard</span>
+                    <span data-slide-title="1" aria-hidden="true">Asiatic <br>Lion</span>
+                    <span data-slide-title="2" aria-hidden="true">Siberian <br>Tiger</span>
+                    <span data-slide-title="3" aria-hidden="true">Brown <br>Bear</span>
+                    
+                    <div class="meta" aria-label="Conservation status">Status</div>
+                    <div id="slide-status" aria-live="polite">Critically Endangered</div>
+                    
+                    <!-- Hidden slide statuses for transitions -->
+                    <span data-slide-status="0" aria-hidden="true">Critically Endangered</span>
+                    <span data-slide-status="1" aria-hidden="true">Endangered</span>
+                    <span data-slide-status="2" aria-hidden="true">Endangered</span>
+                    <span data-slide-status="3" aria-hidden="true">Least Concern</span>
+                </article>
+            </div>
+
+            <!-- Slider Images -->
+            <img src="assets/images/leopard2.jpg" alt="Amur Leopard in natural habitat" />
+            <img src="assets/images/lion2.jpg" alt="Asiatic Lion resting" />
+            <img src="assets/images/tiger2.jpg" alt="Siberian Tiger portrait" />
+            <img src="assets/images/bear2.jpg" alt="Brown Bear in wilderness" />
+
+            <!-- Arrow Navigation Controls -->
+            <div id="slider-controls" role="navigation" aria-label="Slide navigation">
+                <button id="prevBtn" class="arrow-btn prev-btn" aria-label="Previous slide">
+                    <span>&lt;</span>
+                </button>
+                <button id="nextBtn" class="arrow-btn next-btn" aria-label="Next slide">
+                    <span>&gt;</span>
+                </button>
+            </div>
+            
+            <!-- Hidden pagination for tracking -->
+            <nav id="pagination" style="display:none;">
+                <button class="active" data-slide="0"></button>
+                <button data-slide="1"></button>
+                <button data-slide="2"></button>
+                <button data-slide="3"></button>
+            </nav>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer style="display:none;">
+        <p>&copy; 2026 Wildlife Conservation Slider. Developed by <strong>Mosabbir Sadik</strong></p>
+    </footer>
+
+</body>
+ 

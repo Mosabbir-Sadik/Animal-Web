@@ -1,0 +1,42 @@
+{
+  "name": "wildlife-conservation-slider",
+  "version": "1.0.0",
+  "description": "A stunning 3D image slider showcasing endangered wildlife species with WebGL displacement effects",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server -p 8000 -o",
+    "serve": "python -m http.server 8000",
+    "dev": "npx live-server"
+  },
+  "keywords": [
+    "wildlife",
+    "conservation",
+    "3d-slider",
+    "webgl",
+    "threejs",
+    "gsap",
+    "displacement-effect",
+    "endangered-species",
+    "interactive",
+    "animation"
+  ],
+  "author": {
+    "name": "Mosabbir Sadik",
+    "email": "mosabbir.sadik@example.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/wildlife-conservation-slider.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/wildlife-conservation-slider/issues"
+  },
+  "homepage": "https://github.com/yourusername/wildlife-conservation-slider#readme",
+  "dependencies": {},
+  "devDependencies": {},
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  }
+}

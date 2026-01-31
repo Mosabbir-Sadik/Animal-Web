@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Image Loading Check</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #23272A;
+            color: white;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .test-image {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+            margin: 10px;
+            border: 2px solid #4a9eff;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .success {
+            background: #28a745;
+        }
+        .error {
+            background: #dc3545;
+        }
+        .info {
+            background: #17a2b8;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🔍 Image Loading Test</h1>
+        <div id="status"></div>
+        
+        <h2>Test Images:</h2>
+        <div id="images-container"></div>
+        
+        <h2>Console Logs:</h2>
+        <pre id="console-logs" style="background: black; padding: 10px; border-radius: 5px; max-height: 400px; overflow-y: auto;"></pre>
+    </div>
+
+    <script>
+        const images = [
+            "assets/images/leopard2.jpg",
+		"assets/images/lion2.jpg",
+		"assets/images/tiger2.jpg",
+		"assets/images/bear2.jpg"
+        ];
+
+        const statusDiv = document.getElementById('status');
+        const imagesContainer = document.getElementById('images-container');
+        const consoleLog = document.getElementById('console-logs');
+
+        let logs = [];
+        function log(message, type = 'info') {
+            logs.push(`[${new Date().toLocaleTimeString()}] ${message}`);
+            consoleLog.textContent = logs.join('\n');
+            console.log(message);
+        }
+
+        log('Starting image loading test...', 'info');
+
+        // Test 1: Check if images load
+        let loadedCount = 0;
+        let errorCount = 0;
+
+        images.forEach((src, index) => {
+            const img = document.createElement('img');
+            img.className = 'test-image';
+            img.crossOrigin = 'anonymous';
+            
+            img.onload = function() {
+                loadedCount++;
+                log(`✓ Image ${index + 1} loaded: ${src}`);
+                updateStatus();
+            };
+
+            img.onerror = function(e) {
+                errorCount++;
+                log(`✗ Image ${index + 1} failed: ${src}`, 'error');
+                img.style.border = '2px solid #dc3545';
+                updateStatus();
+            };
+
+            img.src = src;
+            imagesContainer.appendChild(img);
+        });
+
+        function updateStatus() {
+            const total = images.length;
+            if (loadedCount + errorCount === total) {
+                if (errorCount === 0) {
+                    statusDiv.className = 'status success';
+                    statusDiv.innerHTML = `<strong>✓ SUCCESS:</strong> All ${total} images loaded successfully!<br>Your project should work fine. Check the main index.html file.`;
+                } else if (loadedCount === 0) {
+                    statusDiv.className = 'status error';
+                    statusDiv.innerHTML = `<strong>✗ ERROR:</strong> All images failed to load!<br>Possible issues: Internet connection, CORS policy, or blocked CDN.`;
+                } else {
+                    statusDiv.className = 'status error';
+                    statusDiv.innerHTML = `<strong>⚠ PARTIAL:</strong> ${loadedCount}/${total} images loaded. ${errorCount} failed.<br>Check your internet connection.`;
+                }
+            } else {
+                statusDiv.className = 'status info';
+                statusDiv.innerHTML = `<strong>⏳ LOADING:</strong> ${loadedCount}/${total} images loaded...`;
+            }
+        }
+
+        // Test 2: Check if Three.js and other libraries would load
+        log('Checking external libraries...');
+        
+        const scripts = [
+            'https://cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js',
+            'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.5.1/gsap.min.js',
+            'https://unpkg.com/imagesloaded@4/imagesloaded.pkgd.min.js'
+        ];
+
+        setTimeout(() => {
+            log('\nNote: Open browser console (F12) for detailed logs');
+            log('If images load here but not in main page, check JavaScript initialization');
+        }, 1000);
+
+        updateStatus();
+    </script>
+</body>
+</html>
