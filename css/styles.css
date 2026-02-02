@@ -202,6 +202,22 @@ table {
 @import url("https://use.typekit.net/euz1eqv.css");
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap');
 
+:root {
+    --header-offset: 115px;
+}
+
+@media screen and (max-width: 1024px) {
+    :root {
+        --header-offset: 100px;
+    }
+}
+
+@media screen and (max-width: 640px) {
+    :root {
+        --header-offset: 90px;
+    }
+}
+
 html {
     background: #fff;
     -moz-osx-font-smoothing: grayscale;
@@ -406,43 +422,18 @@ main {
     width: 100%;
     min-height: 100vh;
     height: auto;
-    padding: 140px 0 80px;
-    display: flex;
-    align-items: center;
-}
-
-@media screen and (max-width: 1024px) {
-    main {
-        padding: 120px 0 60px;
-    }
-}
-
-@media screen and (max-width: 640px) {
-    main {
-        padding: 100px 0 40px;
-    }
+    padding: var(--header-offset) 0 0;
+    display: block;
 }
 
 #slider {
     width: 100%;
-    max-width: 1200px;
-    height: 100%;
-    min-height: 620px;
-    margin: 0 auto;
+    max-width: none;
+    height: calc(100vh - var(--header-offset));
+    min-height: calc(100vh - var(--header-offset));
+    margin: 0;
     position: relative;
     overflow: hidden;
-}
-
-@media screen and (max-width: 1024px) {
-    #slider {
-        min-height: 520px;
-    }
-}
-
-@media screen and (max-width: 640px) {
-    #slider {
-        min-height: 420px;
-    }
 }
 
 #slider canvas {
