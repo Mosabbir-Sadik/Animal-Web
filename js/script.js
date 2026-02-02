@@ -457,6 +457,8 @@ document.addEventListener('DOMContentLoaded', function() {
         document.body.classList.remove('loading');
         return;
     }
+
+    buildPagination(sliderImages.length);
     
     // Check if required libraries are loaded
     const hasThreeJS = typeof THREE !== 'undefined';
