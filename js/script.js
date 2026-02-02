@@ -333,6 +333,7 @@ function createFallbackSlider() {
     
     const sliderEl = document.getElementById('slider');
     const images = Array.from(sliderEl.querySelectorAll('img'));
+    const pagButtons = Array.from(document.querySelectorAll('#pagination button'));
     let currentSlide = 0;
     let autoPlayInterval;
     
@@ -343,6 +344,16 @@ function createFallbackSlider() {
         img.style.zIndex = index === 0 ? '5' : '0';
     });
     
+    function setActivePagination(slideId) {
+        if (!pagButtons.length) {
+            return;
+        }
+        pagButtons.forEach(btn => {
+            const btnIndex = Number(btn.dataset.slide);
+            btn.classList.toggle('active', btnIndex === slideId);
+        });
+    }
+
     function changeSlide(slideId) {
         images.forEach((img, index) => {
             img.style.opacity = index === slideId ? '1' : '0';
@@ -350,6 +361,7 @@ function createFallbackSlider() {
         });
         
         currentSlide = slideId;
+        setActivePagination(slideId);
         
         // Update text
         let slideTitleEl = document.getElementById('slide-title');
@@ -364,11 +376,6 @@ function createFallbackSlider() {
             slideStatusEl.innerHTML = nextSlideStatus.innerHTML;
         }
         
-        // Update pagination
-        const pagButtons = document.querySelectorAll('#pagination button');
-        pagButtons.forEach((btn, index) => {
-            btn.className = index === slideId ? 'active' : '';
-        });
     }
     
     function startAutoPlay() {
@@ -383,6 +390,21 @@ function createFallbackSlider() {
         if (autoPlayInterval) clearInterval(autoPlayInterval);
     }
     
+    // Pagination buttons
+    if (pagButtons.length) {
+        pagButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const targetSlide = Number(btn.dataset.slide);
+                if (Number.isNaN(targetSlide)) {
+                    return;
+                }
+                stopAutoPlay();
+                changeSlide(targetSlide);
+                startAutoPlay();
+            });
+        });
+    }
+
     // Arrow buttons
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
