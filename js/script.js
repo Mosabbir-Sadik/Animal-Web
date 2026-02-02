@@ -13,6 +13,40 @@ const CONFIG = {
 };
 
 /**
+ * Creates pagination buttons based on the number of slides
+ */
+function buildPagination(totalSlides) {
+    const pagination = document.getElementById('pagination');
+    if (!pagination) {
+        return [];
+    }
+
+    pagination.innerHTML = '';
+
+    if (totalSlides <= 0) {
+        pagination.classList.add('is-hidden');
+        return [];
+    }
+
+    pagination.classList.remove('is-hidden');
+
+    const fragment = document.createDocumentFragment();
+    for (let i = 0; i < totalSlides; i++) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.slide = i;
+        button.setAttribute('aria-label', `Go to slide ${i + 1}`);
+        if (i === 0) {
+            button.classList.add('active');
+        }
+        fragment.appendChild(button);
+    }
+
+    pagination.appendChild(fragment);
+    return Array.from(pagination.querySelectorAll('button'));
+}
+
+/**
  * Displacement Slider Class
  * Creates a WebGL-based image slider with displacement effects
  */
