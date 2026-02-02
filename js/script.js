@@ -159,20 +159,32 @@ const displacementSlider = function(opts) {
 
     // Event handling
     let addEvents = function() {
-        let pagButtons = Array.from(document.getElementById('pagination').querySelectorAll('button'));
+        const paginationEl = document.getElementById('pagination');
+        let pagButtons = paginationEl ? Array.from(paginationEl.querySelectorAll('button')) : [];
         let isAnimating = false;
         let currentSlide = 0;
-        let totalSlides = pagButtons.length;
+        let totalSlides = sliderImages.length;
         let autoPlayInterval;
 
+        if (totalSlides === 0) {
+            return;
+        }
+
+        function setActiveIndicator(slideId) {
+            if (!pagButtons.length) return;
+            pagButtons.forEach(btn => {
+                const btnIndex = Number(btn.dataset.slide);
+                btn.classList.toggle('active', btnIndex === slideId);
+            });
+        }
+
         function changeSlide(slideId) {
-            if (isAnimating) return;
+            if (isAnimating || slideId === currentSlide) return;
             
             isAnimating = true;
             currentSlide = slideId;
 
-            pagButtons.forEach(btn => btn.className = '');
-            pagButtons[slideId].className = 'active';
+            setActiveIndicator(slideId);
 
             mat.uniforms.nextImage.value = sliderImages[slideId];
             mat.uniforms.nextImage.needsUpdate = true;
@@ -246,6 +258,21 @@ const displacementSlider = function(opts) {
                 let nextSlide = (currentSlide + 1) % totalSlides;
                 changeSlide(nextSlide);
                 startAutoPlay();
+            });
+        }
+
+        // Pagination click events
+        if (pagButtons.length) {
+            pagButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const targetSlide = Number(btn.dataset.slide);
+                    if (Number.isNaN(targetSlide)) {
+                        return;
+                    }
+                    stopAutoPlay();
+                    changeSlide(targetSlide);
+                    startAutoPlay();
+                });
             });
         }
 
