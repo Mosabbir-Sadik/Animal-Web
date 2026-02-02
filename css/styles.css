@@ -692,79 +692,96 @@ main {
 }
 
 /* ==========================================================================
-   Old Pagination Styles (Hidden)
+   Pagination Styles
    ========================================================================== */
 #pagination {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    right: 30px;
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: 25px auto 60px;
+    padding: 10px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
     z-index: 6;
-    animation: paginationFadeIn 1s ease-out 1s both;
+    animation: paginationFadeIn 1s ease-out 1.2s both;
+}
+
+@media screen and (max-width: 640px) {
+    #pagination {
+        gap: 12px;
+        margin: 20px auto 40px;
+    }
 }
 
 @keyframes paginationFadeIn {
     from {
         opacity: 0;
-        transform: translateY(-50%) translateX(20px);
+        transform: translateY(15px);
     }
     to {
         opacity: 1;
-        transform: translateY(-50%) translateX(0);
+        transform: translateY(0);
     }
 }
 
 #pagination button {
-    display: block;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-    border: 0;
+    position: relative;
     width: 16px;
     height: 16px;
-    background: linear-gradient(135deg, #FFFFFF 0%, #e0e0e0 100%);
-    border-radius: 100%;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    background: transparent;
     padding: 0;
-    margin: 30px 0;
     cursor: pointer;
-    position: relative;
-    opacity: 0.2;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    outline: none;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    opacity: 0.6;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.3s ease,
+                border-color 0.3s ease,
+                background 0.3s ease,
+                box-shadow 0.3s ease;
 }
 
-#pagination button:hover {
-    opacity: 0.5;
-    transform: scale(1.2);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-}
-
-#pagination button.active {
-    opacity: 1;
-    background: linear-gradient(135deg, #4a9eff 0%, #00d4ff 100%);
-    box-shadow: 0 4px 15px rgba(74, 158, 255, 0.6);
-}
-
-#pagination button.active:before {
-    width: 300%;
-    height: 300%;
-    opacity: 1;
-}
-
-#pagination button:before {
+#pagination button::after {
     content: '';
-    display: block;
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 100%;
-    height: 100%;
-    border-radius: 100%;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    opacity: 0;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    transition: all 0.3s ease;
+}
+
+#pagination button:hover {
+    opacity: 0.9;
+    transform: scale(1.2);
+}
+
+#pagination button:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(74, 158, 255, 0.4);
+}
+
+#pagination button.active {
+    opacity: 1;
+    transform: scale(1.35);
+    border-color: #4a9eff;
+    background: linear-gradient(135deg, rgba(74, 158, 255, 0.3) 0%, rgba(0, 212, 255, 0.4) 100%);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+#pagination button.active::after {
+    width: 10px;
+    height: 10px;
+    background: #4a9eff;
+}
+
+#pagination.is-hidden {
+    display: none;
 }
 
 /* ==========================================================================
